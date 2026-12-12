@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-/** FEATURE: implement `summarize <file.json>` using formatReport + fixed stats. */
 import { readFileSync } from 'node:fs';
+import { formatReport } from './stats.js';
 
 const [cmd, file] = process.argv.slice(2);
 if (cmd !== 'summarize' || !file) {
@@ -9,5 +9,5 @@ if (cmd !== 'summarize' || !file) {
 }
 
 const data = JSON.parse(readFileSync(file, 'utf8'));
-console.log('TODO: summarize', data?.title ?? file);
-process.exit(1);
+console.log(formatReport(data));
+process.exit(0);
