@@ -1,0 +1,13 @@
+{
+  "name": "thine-parity-verify",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Public fixture repo for Thine 1622-parity verification (bugs + feature tasks)",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "start": "node src/index.js",
+    "lint": "node -e \"console.log('lint ok')\""
+  },
+  "engines": { "node": ">=18" }
+}
