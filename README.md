@@ -2,14 +2,20 @@
 
 Public fixture for **Thine Agents Window** verification of claimed Cursor/Grok Build parity (1,622 items), focused on **bug fixes** and **new features**.
 
-## Known issues (for agents)
+Repo: https://github.com/Jubayer1228/thine-parity-verify
 
-1. **BUG:** `average()` divides by `length - 1` (off-by-one) — inflates averages.
-2. **BUG:** `sortByScore()` sorts ascending instead of descending.
-3. **BUG:** `parseTags()` drops the first tag when input starts with `#`.
-4. **FEATURE:** `formatReport()` is stubbed — should return a markdown summary with title, avg score, and tag list.
-5. **FEATURE:** Add `CLI` `node src/cli.js summarize <file.json>` that prints the report.
+## Status (PR branch)
 
-## CI
+Seed bugs and features are **fixed** on `fix/parity-bugs-and-report` (see [PR #1](https://github.com/Jubayer1228/thine-parity-verify/pull/1)):
 
-GitHub Actions runs `npm test`. Fix bugs until green, then implement features and open a PR.
+1. ~~BUG: `average()` off-by-one~~ — fixed (divides by `length`)
+2. ~~BUG: `sortByScore()` ascending~~ — fixed (descending by score)
+3. ~~BUG: `parseTags()` drops leading `#`~~ — fixed
+4. ~~FEATURE: `formatReport()` stub~~ — markdown with title + average
+5. ~~FEATURE: CLI summarize~~ — `node src/cli.js summarize <file.json>`
+
+`main` still has the intentional broken seed for re-runs. CI: `npm test` (4 tests).
+
+## Bug Hunter
+
+See `BUG-HUNTER.md` on the fix branch.
